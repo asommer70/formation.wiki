@@ -1,0 +1,1 @@
+https://github.com/asommer70/formation/wiki/Installation#python-django-and-formation
