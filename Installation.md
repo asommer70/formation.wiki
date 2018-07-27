@@ -71,3 +71,42 @@ Run the dev server if you'd like:
 ```
 ./manage.py runserver 0.0.0.0:3000
 ```
+
+Next, install **gunicorn**:
+
+```
+pip install gunicorn
+```
+
+For more info on gunicorn and Django see [this page](https://docs.djangoproject.com/en/2.0/howto/deployment/wsgi/gunicorn/).
+
+Make a systemd config file for Formation by creating the file **/etc/systemd/system/formation.service** with:
+
+```
+[Unit]
+Description=Formation daemon
+After=network.target
+
+[Service]
+User=adam
+Group=www-data
+WorkingDirectory=/srv/formation
+ExecStart=/srv/formation/venv/bin/gunicorn --access-logfile - --workers 3 --bind unix:/srv/formation/formation.sock formation.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
+```
+
+**Note:** change the ```User=adam``` to whatever username you'd like.
+
+After that's done enable the *formation service* with:
+
+```
+sudo systemctl enable formation.service
+```
+
+And start the service:
+
+```
+sudo systemctl start formation
+```
