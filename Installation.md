@@ -1,6 +1,8 @@
-## Installation
+# Base Installation
 
 These instructions are for setting up a "production" server on Ubuntu 16.04 LTS.  Before setting up Formation install and create a PostgreSQL database.  The [Ubuntu PostgeSQL documentation](https://help.ubuntu.com/community/PostgreSQL) should get you where you need to be. Also, to build the front-end [Node](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions) will need to be installed.
+
+# Python, Django, and Formation 
 
 Clone the source:
 
@@ -42,6 +44,8 @@ Create a Super User:
 
 This will create a Django super user for the currently logged in user.
 
+# SASS and JavaScript
+
 Next, install **libsass** which includes the sassc utility used to create the CSS for the web app.  The **sassc** utility needs to be manually compiled on Ubuntu 16.04, but later distro versions have a package in the repository.  From a command line enter:
 
 ```
@@ -71,6 +75,8 @@ Run the dev server if you'd like:
 ```
 ./manage.py runserver 0.0.0.0:3000
 ```
+
+# Gunicorn and Nginx
 
 Next, install **gunicorn**:
 
