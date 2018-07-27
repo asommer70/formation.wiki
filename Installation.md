@@ -41,3 +41,33 @@ Create a Super User:
 ```
 
 This will create a Django super user for the currently logged in user.
+
+Next, install **libsass** which includes the sassc utility used to create the CSS for the web app.  The **sassc** utility needs to be manually compiled on Ubuntu 16.04, but later distro versions have a package in the repository.  From a command line enter:
+
+```
+sudo apt-get install build-essential
+cd /usr/local/lib/
+sudo git clone https://github.com/sass/sassc.git --branch 3.4.2 --depth 1
+sudo git clone https://github.com/sass/libsass.git --branch 3.4-stable --depth 1
+sudo git clone https://github.com/sass/sass-spec.git --depth=1
+echo 'SASS_LIBSASS_PATH="/usr/local/lib/libsass"' | sudo tee -a /etc/environment
+source /etc/environment
+sudo make -C libsass
+sudo make -C sassc
+sudo make -C sassc install
+```
+
+Install and build the front-end JavaScript components:
+
+```
+cd components
+npm install
+npm run vendor
+npm run sass:ubu
+```
+
+Run the dev server if you'd like:
+
+```
+./manage.py runserver 0.0.0.0:3000
+```
