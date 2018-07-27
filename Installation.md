@@ -110,3 +110,44 @@ And start the service:
 ```
 sudo systemctl start formation
 ```
+
+Lastly, **nginx** needs to be installed and configured for serving the HTTP site:
+
+```
+sudo apt-get install nginx
+```
+
+And edit **/etc/nginx/sites-available/default** change the following to be:
+
+```
+  server_name formation;
+
+  location = /favicon.ico { access_log off; log_not_found off; }
+
+  location /assets/ {
+    root /srv/formation;
+  }
+
+  location / {
+    include proxy_params;
+    proxy_pass http://unix:/srv/formation/formation.sock;
+  }
+
+
+```
+
+Then restart nginx:
+
+```
+sudo systemctl restart nginx
+```
+
+Pro tip: you can test the nginx config for problems with:
+
+```
+sudo nginx -t
+```
+
+Any errors with the config files will show up on the console.
+
+Congrats Formation should now be installed.  Point your browser to the new Formation server and enjoy some online forms!
