@@ -134,6 +134,10 @@ And edit **/etc/nginx/sites-available/default** change the following to be:
     root /srv/formation;
   }
 
+  location /media/ {
+    root /srv/formation;
+  }
+
   location / {
     include proxy_params;
     proxy_pass http://unix:/srv/formation/formation.sock;
